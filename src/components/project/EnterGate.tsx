@@ -5,7 +5,21 @@ import { useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { enter, meta } from "@/data/case-study";
 
-export function EnterGate({ children }: { children: React.ReactNode }) {
+type EnterGateProps = {
+  children: React.ReactNode;
+  title?: string;
+  subtitle?: string;
+  cta?: string;
+  hint?: string;
+};
+
+export function EnterGate({
+  children,
+  title = enter.title,
+  subtitle = enter.subtitle,
+  cta = enter.cta,
+  hint = enter.hint,
+}: EnterGateProps) {
   const [entered, setEntered] = useState(false);
 
   return (
@@ -34,7 +48,7 @@ export function EnterGate({ children }: { children: React.ReactNode }) {
               className="mt-6 text-center text-[clamp(2.5rem,8vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              {enter.title}
+              {title}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0 }}
@@ -42,7 +56,7 @@ export function EnterGate({ children }: { children: React.ReactNode }) {
               transition={{ delay: 0.55 }}
               className="mt-4 text-[15px] text-[var(--text-muted)]"
             >
-              {enter.subtitle}
+              {subtitle}
             </motion.p>
             <motion.button
               type="button"
@@ -53,7 +67,7 @@ export function EnterGate({ children }: { children: React.ReactNode }) {
               className="mt-12 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-8 py-3.5 text-[14px] font-medium text-[var(--text)] transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              {enter.cta}
+              {cta}
             </motion.button>
             <motion.p
               initial={{ opacity: 0 }}
@@ -62,7 +76,7 @@ export function EnterGate({ children }: { children: React.ReactNode }) {
               className="mt-8 flex items-center gap-2 text-[11px] text-[var(--text-dim)]"
             >
               <ArrowDown className="h-3 w-3" aria-hidden />
-              {enter.hint}
+              {hint}
             </motion.p>
           </motion.div>
         )}

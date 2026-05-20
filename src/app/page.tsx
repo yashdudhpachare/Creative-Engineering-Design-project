@@ -1,5 +1,5 @@
-import { ProjectExperience } from "@/components/project/ProjectExperience";
+import { DeckProjectExperience } from "@/components/project/DeckProjectExperience";
 
 export default function Page() {
-  return <ProjectExperience />;
+  return <DeckProjectExperience />;
 }

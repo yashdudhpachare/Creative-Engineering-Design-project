@@ -1,49 +1,58 @@
-# KR Flower Market — Live Project Experience
+# KR Flower Market — Live Deck Presentation
 
-**Not a portfolio website.** One immersive, animated, scroll-driven project you deploy and share as a single link.
+**Your original PDF slides, presented as-is** — grouped into 6 decks with light interaction. Not rewritten copy.
 
-## What you get
+## Structure
 
-- **Enter gate** — cinematic project opening  
-- **11 chapters** — full story, not a shrunk deck  
-- **Interactions** — stakeholders, solution tabs, scroll-locked process journey  
-- **Motion** — scroll progress, parallax quote, animated benchmarks  
-- **Six-deck depth** — all phases with deck names and detail bullets  
+```
+Habitat Research/          ← Source PDFs (unchanged)
+public/decks/
+  01-finding-opportunity/  ← 001.jpg … 038.jpg
+  02-requirements/
+  03-qfd-snps/
+  04-ideation/
+  05-fmea/
+  06-triz/
+src/data/
+  decks-manifest.json      ← Auto-generated slide paths
+  decks.ts                 ← Bridges between decks (you fill gaps here)
+```
 
-## Run locally
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) → click **Enter project** → scroll.
+Open http://localhost:3000 → **View decks**
 
-## Go live (Vercel)
+## Interactions
+
+- **6 deck groups** from intro grid or left nav (desktop)
+- **Slide viewer** — prev/next buttons, thumbnail strip, ← → keys
+- **Expand** — fullscreen current slide
+- **Scroll gallery** — “View all slides” shows every slide from that PDF, as-is
+- **Bridge cards** — short narrative between decks (edit in `src/data/decks.ts`)
+
+## Re-export slides from PDFs
+
+After updating PDFs in `Habitat Research/`:
+
+```bash
+pip3 install pymupdf --user
+python3 scripts/export-decks.py
+```
+
+## Fill your gaps
+
+Edit `deckBridges` in `src/data/decks.ts` — only places with custom copy between original slides.
+
+## Deploy
 
 ```bash
 npm run build
 npx vercel
 ```
 
-You’ll get a URL like `https://kr-flower-market-xxx.vercel.app` — share that as **the project**, not your main site.
-
-## Creative direction
-
-See [`PROJECT-DIRECTION.md`](PROJECT-DIRECTION.md).
-
-## Edit content
-
-All copy: `src/data/case-study.ts`
-
-## Add images
-
-Place files in `public/images/` (e.g. `cooling-cart.jpg`) — wire in `SolutionsExperience.tsx` when ready.
-
-## Source PDFs
-
-`Habitat Research/` — 6 original decks
-
-## Optional compile kit
-
-`compile/` — PDF/Behance export notes if you also want static exports
+Note: `public/decks/` is ~202 images — repo size will be large; normal for slide-based projects.
