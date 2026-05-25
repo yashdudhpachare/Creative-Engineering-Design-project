@@ -693,28 +693,507 @@
     }
 
     /* ----------------------- Chapter 1 — IMMERSION ---------------------- */
-    .ch1-stats {
+    /* habitat — opening "where are we" block. Two columns of equal stretched
+       height: text on the left (eyebrow + lede + body floats up, 3-stat row
+       anchors down), photograph on the right with caption beneath. */
+    .ch1-habitat {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: clamp(24px, 3vw, 56px);
+      grid-template-columns: 6fr 5fr;
+      gap: clamp(32px, 4.5vw, 72px);
+      align-items: stretch;
+      margin-bottom: clamp(48px, 6vw, 72px);
+    }
+    .ch1-habitat .hab-text {
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(4px, 0.6vw, 12px) 0 0 0;
+    }
+    .ch1-habitat .hab-text-top { display: block; }
+    .ch1-habitat .hab-eyebrow {
+      color: var(--text-mute); display: block; margin-bottom: 20px;
+    }
+    .ch1-habitat .hab-eyebrow::before {
+      content: "↳ "; color: var(--gold-deep); margin-right: 4px;
+    }
+    .ch1-habitat .hab-lede {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(26px, 2.6vw, 38px); line-height: 1.18;
+      letter-spacing: -0.008em; color: var(--text);
+      margin: 0 0 26px 0; text-wrap: balance;
+    }
+    .ch1-habitat .hab-lede em { color: var(--gold-deep); font-style: italic; }
+    .ch1-habitat .hab-body {
+      color: var(--text-mute);
+      font-size: 15.5px; line-height: 1.75;
+      margin: 0; font-weight: 300;
+      max-width: 52ch;
+    }
+    .ch1-habitat .hab-body em { color: var(--text); font-style: italic; font-weight: 400; }
+
+    /* anchor row — 3 mini-stats that grow from the prose */
+    .ch1-habitat .hab-stats {
+      list-style: none; padding: 28px 0 0 0;
+      margin: clamp(36px, 4vw, 56px) 0 0 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 32px);
+      border-top: 0.5px solid var(--rule);
+    }
+    .ch1-habitat .hab-stat { padding-right: 12px; }
+    .ch1-habitat .hab-stat .hs-num {
+      display: block;
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(30px, 3vw, 44px); line-height: 1;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+    .ch1-habitat .hab-stat .hs-num small {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.2em; color: var(--text-mute);
+      margin-left: 6px; font-weight: 500;
+      text-transform: uppercase; vertical-align: 0.55em;
+    }
+    .ch1-habitat .hab-stat .hs-label {
+      display: block; margin-top: 12px;
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-mute);
+    }
+
+    /* photo column — stretches to grid height, fine inset frame */
+    .ch1-habitat .hab-photo {
+      margin: 0;
+      display: flex; flex-direction: column;
+    }
+    .ch1-habitat .hab-photo .ph-frame {
+      flex: 1 1 auto;
+      position: relative; overflow: hidden;
+      background: var(--surface);
+      min-height: clamp(380px, 48vh, 560px);
+      box-shadow:
+        0 30px 80px -40px rgba(26,24,20,0.24),
+        0 8px 24px -16px rgba(26,24,20,0.10),
+        inset 0 0 0 0.5px rgba(26,24,20,0.06);
+    }
+    .ch1-habitat .hab-photo img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1200ms var(--ease);
+    }
+    .ch1-habitat .hab-photo .ph-frame:hover img { transform: scale(1.015); }
+    /* fine label tucked into the photo's bottom-left, like a print caption */
+    .ch1-habitat .hab-photo .ph-frame::after {
+      content: "Field photograph";
+      position: absolute; left: 14px; bottom: 12px;
+      font-family: var(--mono); font-size: 9px;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(248,245,238,0.86);
+      padding: 5px 9px 6px;
+      background: rgba(26,24,20,0.46);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .ch1-habitat .hab-photo figcaption {
+      display: flex; justify-content: space-between; gap: 16px;
+      margin-top: 16px;
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    .ch1-habitat .hab-photo figcaption .fc-loc {
+      color: var(--text-mute);
+    }
+    .ch1-habitat .hab-photo figcaption .fc-meta {
+      color: var(--text-mute); opacity: 0.7;
+    }
+    @media (max-width: 900px) {
+      .ch1-habitat { grid-template-columns: 1fr; gap: 32px; }
+      .ch1-habitat .hab-photo .ph-frame { min-height: 320px; aspect-ratio: 3 / 2; }
+      .ch1-habitat .hab-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .ch1-habitat .hab-stats { grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+      .ch1-habitat .hab-stat:nth-child(3) { grid-column: 1 / -1; border-top: 0.5px dashed var(--rule); padding-top: 18px; }
+    }
+
+    /* deck-contents rail — chapter-agnostic preview of a source deck's sections.
+       Breaks out of the .ch-body max-width + gutter to span the full viewport
+       width (true full-bleed). The header (eyebrow + meta) stays inset to the
+       chapter's content edge; the cards strip extends edge-to-edge. */
+    .deck-contents {
+      grid-column: 1 / -1;
+      width: 100vw;
+      position: relative;
+      left: 50%; right: 50%;
+      margin-left: -50vw; margin-right: -50vw;
+      margin-bottom: clamp(48px, 6vw, 72px);
+    }
+    .deck-contents .m-rail-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 24px; flex-wrap: wrap;
+      margin-bottom: 22px;
+      color: var(--text-mute);
+      /* Re-inset the header text to match the chapter content edge after the
+         wrapper's full-bleed. On viewports wider than --max, the inset grows
+         to keep the eyebrow aligned with the body type above. */
+      padding-left: max(var(--gutter), calc(50vw - var(--max) / 2 + var(--gutter)));
+      padding-right: max(var(--gutter), calc(50vw - var(--max) / 2 + var(--gutter)));
+    }
+    .deck-contents .m-rail-head .m-rail-label::before {
+      content: "↳ "; color: var(--gold-deep); margin-right: 4px;
+    }
+    .deck-contents .m-rail-head .m-rail-meta { color: var(--text-mute); opacity: 0.78; }
+    .deck-contents .m-rail {
+      list-style: none; margin: 0; padding: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
       border-top: 0.5px solid var(--rule);
       border-bottom: 0.5px solid var(--rule);
-      padding: 36px 0;
+    }
+    /* ANIMATABLE CUSTOM PROPERTIES — by default browsers won't interpolate
+       CSS variables during a transition (they snap end-to-end). Declaring
+       them via @property tells the browser their type, which unlocks smooth
+       interpolation. We use these for the radial-mask radius, the mask's
+       soft-edge feather, and the underline's horizontal scale. */
+    @property --hover-r {
+      syntax: '<percentage>';
+      initial-value: 0%;
+      inherits: false;
+    }
+    @property --hover-feather {
+      syntax: '<percentage>';
+      initial-value: 0%;
+      inherits: false;
+    }
+    @property --underline-w {
+      syntax: '<number>';
+      initial-value: 0;
+      inherits: false;
+    }
+
+    /* uniform padding on every cell so the dark hover-fill reads as a clean block.
+       overflow:hidden so the radial mask doesn't bleed onto neighbours. */
+    .deck-contents .m-rail li {
+      padding: 26px 22px 28px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      /* cursor-tracked origin, set per-card by JS on mouseenter and frozen
+         there for the lifetime of the hover so the reverse animation lands
+         back at the entry point (a clean A→B→A motion rather than one that
+         chases the cursor out). Defaults to centre for the pre-hover state. */
+      --hover-mx: 50%;
+      --hover-my: 50%;
+    }
+    .deck-contents .m-rail li + li { border-left: 0.5px solid var(--rule); }
+
+    /* RADIAL HOVER FILL — a charcoal layer revealed by a radial-gradient
+       MASK (not clip-path + filter:blur). The mask's two-stop gradient
+       gives a naturally soft edge: solid where the wave has arrived,
+       transparent past the feather zone. This is dramatically cheaper to
+       composite than a blurred filter pass and avoids the edge-clipping
+       artefact that overflow:hidden caused on the old version. */
+    .deck-contents .m-rail li::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: var(--charcoal);
+      /* The mask is INSIDE-OUT: solid from 0% up to (radius − feather),
+         then fades to transparent by the outer radius. At rest both --hover-r
+         and --hover-feather are 0%, which collapses the gradient to a sharp
+         transparent → transparent line at radius 0 (nothing visible). On
+         hover both grow together, producing an organic radial reveal with
+         a soft, naturally anti-aliased edge — no filter:blur required. */
+      -webkit-mask-image: radial-gradient(
+        circle at var(--hover-mx) var(--hover-my),
+        #000 0%,
+        #000 calc(var(--hover-r) - var(--hover-feather)),
+        transparent var(--hover-r)
+      );
+              mask-image: radial-gradient(
+        circle at var(--hover-mx) var(--hover-my),
+        #000 0%,
+        #000 calc(var(--hover-r) - var(--hover-feather)),
+        transparent var(--hover-r)
+      );
+      /* DEFAULT (mouseleave → collapse): fast, decisive ease-in. The ink
+         "snaps back" to its origin point in ~340ms so it doesn't linger
+         after the cursor has moved on. */
+      transition: --hover-r 340ms cubic-bezier(0.7, 0, 0.84, 0),
+                  --hover-feather 340ms cubic-bezier(0.7, 0, 0.84, 0);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .deck-contents .m-rail li:hover::before {
+      --hover-r: 130%;
+      --hover-feather: 32%;
+      /* HOVER (mouseenter → expand): slow, organic ease-out. The ink
+         "seeps" into the card over 720ms. The asymmetric timing reads as
+         a deliberate breath in (long) and breath out (short). */
+      transition: --hover-r 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  --hover-feather 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* GOLD UNDERLINE — drawn via transform: scaleX from the cursor's entry
+       X-position (transform-origin = --hover-mx). Compositor-only animation,
+       no layout thrash. Arrives ~200ms after the dark fill so it reads like
+       a final flourish — the card signing itself once it's filled. */
+    .deck-contents .m-rail li::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(var(--underline-w));
+      transform-origin: var(--hover-mx) center;
+      transition: --underline-w 260ms cubic-bezier(0.7, 0, 0.84, 0);
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(228,200,140,0.35);
+    }
+    .deck-contents .m-rail li:hover::after {
+      --underline-w: 1;
+      transition: --underline-w 560ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+    }
+
+    /* Text sits above the radial mask. The colour flip is timed to the
+       fill's AVERAGE arrival at the text (~280ms into a 720ms wave from
+       a cursor origin to the centre of the cell), so the type appears to
+       be "filled in by the ink" rather than pre-coloured. */
+    .deck-contents .m-rail li > * { position: relative; z-index: 1; }
+    .deck-contents .m-num {
+      display: block;
+      color: var(--gold-deep);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      margin-bottom: 12px;
+      transition: color 220ms cubic-bezier(0.7, 0, 0.84, 0);
+    }
+    .deck-contents .m-rail li:hover .m-num {
+      color: var(--gold);
+      transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+    }
+    .deck-contents .m-name {
+      display: block;
+      font-family: var(--body);
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--text);
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      transition: color 220ms cubic-bezier(0.7, 0, 0.84, 0);
+    }
+    .deck-contents .m-rail li:hover .m-name {
+      color: var(--bg);
+      transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    }
+
+    @media (max-width: 1080px) {
+      .deck-contents .m-rail { grid-template-columns: repeat(3, 1fr); }
+      .deck-contents .m-rail li:nth-child(3n+1) { border-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .deck-contents .m-rail { grid-template-columns: repeat(2, 1fr); }
+      .deck-contents .m-rail li:nth-child(2n+1) { border-left: 0; }
+    }
+    /* Reduced motion — skip the radial mask entirely, fall back to a
+       simple opacity fade for both the fill and the underline. */
+    @media (prefers-reduced-motion: reduce) {
+      .deck-contents .m-rail li::before {
+        -webkit-mask-image: none;
+                mask-image: none;
+        opacity: 0;
+        transition: opacity 200ms linear;
+      }
+      .deck-contents .m-rail li:hover::before { opacity: 1; }
+      .deck-contents .m-rail li::after {
+        transform: scaleX(1);
+        opacity: 0;
+        transition: opacity 200ms linear;
+      }
+      .deck-contents .m-rail li:hover::after { opacity: 1; }
+    }
+
+    /* A vendor's day — a chronological axis composition that reads visually
+       distinct from the deck-contents rail above. Three time moments anchor
+       to a thin gold rule with PROPORTIONAL spacing (2-4 AM = 1 unit,
+       4-8 AM = 2 units), so the contracting margin window becomes visible
+       in the layout itself. The day's take splits off into its own outcome
+       callout with italic display weight, separated by a hairline. */
+    .ch1-day {
+      grid-column: 1 / -1;
       margin-bottom: clamp(56px, 7vw, 96px);
     }
-    .ch1-stats .stat { padding-right: 24px; }
-    .ch1-stats .stat .n { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; color: var(--text); letter-spacing: -0.02em; }
-    .ch1-stats .stat .l { display: block; margin-top: 12px; color: var(--text-mute); }
-    @media (max-width: 768px) {
-      .ch1-stats { grid-template-columns: repeat(2, 1fr); gap: 22px; padding: 24px 0; }
-      .ch1-stats .stat { padding-right: 0; }
-      .ch1-stats .stat .n { font-size: 32px; }
+    .ch1-day .day-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 24px; flex-wrap: wrap;
+      margin-bottom: clamp(36px, 4vw, 56px);
+      color: var(--text-mute);
+    }
+    .ch1-day .day-eyebrow::before {
+      content: "↳ "; color: var(--gold-deep); margin-right: 4px;
+    }
+    .ch1-day .day-meta { opacity: 0.78; }
+    .ch1-day .day-body {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      gap: clamp(40px, 5vw, 80px);
+      align-items: start;
+    }
+
+    /* Chronological axis — 3 moments on a proportionally-spaced gold rule */
+    .day-axis {
+      position: relative;
+      list-style: none; margin: 0;
+      padding: 18px 4px 0;
+      min-height: 168px;
+    }
+    /* The line itself, fading toward the right to echo "margins disappearing" */
+    .day-axis::before {
+      content: "";
+      position: absolute;
+      left: 5px; right: 5px; top: 25px;
+      height: 0.5px;
+      background: linear-gradient(to right,
+        var(--gold-deep) 0%,
+        var(--gold-deep) 60%,
+        rgba(176,158,126,0.22) 100%);
+    }
+    .day-mark {
+      position: absolute;
+      top: 0;
+      max-width: 22ch;
+    }
+    .day-mark[data-pos="start"] { left: 0;   text-align: left; }
+    .day-mark[data-pos="mid"]   { left: 33%; text-align: left; }
+    .day-mark[data-pos="end"]   { right: 0;  text-align: right; }
+    .dm-dot {
+      display: block;
+      width: 10px; height: 10px;
+      background: var(--gold-deep);
+      border-radius: 50%;
+      margin-bottom: 18px;
+      position: relative; z-index: 1;
+      /* Ring of background colour around each dot so the axis line appears
+         to PASS THROUGH the dot rather than crossing over it. */
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .day-mark[data-pos="end"] .dm-dot { margin-left: auto; }
+    .dm-time {
+      display: block;
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .dm-time small {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.2em;
+      color: var(--text-mute);
+      margin-left: 6px;
+      font-weight: 500;
+      text-transform: uppercase;
+      vertical-align: 0.55em;
+    }
+    .dm-label {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    /* A small marker note ONLY on the middle mark — calls out the contracting
+       4-hour profit window so the spacing's meaning is explicit, not just felt. */
+    .dm-note {
+      display: block;
+      margin-top: 18px;
+      font-family: var(--mono); font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+    .dm-note::before { content: "↳ "; opacity: 0.75; }
+
+    /* The day's take — distinct "outcome" treatment to separate the schedule
+       (left) from its economic result (right). */
+    .day-take {
+      border-left: 0.5px solid var(--rule);
+      padding-left: clamp(28px, 3vw, 44px);
+      display: flex; flex-direction: column;
+      gap: 16px;
+    }
+    .day-take .take-label {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    .day-take .take-fig {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(38px, 4.4vw, 60px);
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: -0.025em;
+    }
+    .day-take .take-fig em {
+      color: var(--gold-deep);
+      font-style: italic;
+      margin-right: 2px;
+    }
+    .day-take .take-note {
+      color: var(--text-mute);
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 300;
+      font-style: italic;
+      max-width: 30ch;
+    }
+
+    @media (max-width: 900px) {
+      .ch1-day .day-body { grid-template-columns: 1fr; gap: 36px; }
+      .day-take {
+        border-left: 0;
+        border-top: 0.5px solid var(--rule);
+        padding-left: 0; padding-top: 28px;
+      }
+    }
+    @media (max-width: 640px) {
+      /* Collapse the timeline into a vertical list on small screens */
+      .day-axis { min-height: auto; padding-top: 0; }
+      .day-axis::before { display: none; }
+      .day-mark {
+        position: relative;
+        left: auto !important;
+        right: auto !important;
+        text-align: left !important;
+        max-width: none;
+        padding: 18px 0;
+        border-bottom: 0.5px solid var(--rule);
+      }
+      .day-mark:last-child { border-bottom: 0; }
+      .day-mark[data-pos="end"] .dm-dot { margin-left: 0; }
+      .dm-dot { margin-bottom: 14px; }
     }
 
     .ch1-quote { grid-column: 1 / span 7; padding-right: clamp(0px, 4vw, 56px); }
+    .ch1-quote.is-right { padding-right: 0; padding-left: clamp(0px, 4vw, 56px); }
+    @media (max-width: 900px) {
+      .ch1-quote, .ch1-quote.is-right {
+        grid-column: 1 / -1 !important;
+        padding-right: 0; padding-left: 0;
+        margin-top: 0 !important;
+      }
+    }
     .ch1-quote .lede { margin-bottom: 32px; }
     .ch1-quote .lede::before { content: "“"; font-family: var(--display); font-style: italic; color: var(--gold-deep); margin-right: 8px; }
+    .ch1-quote .vendor-tag {
+      display: inline-block;
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 18px;
+    }
+    .ch1-quote .vendor-tag::before { content: "·"; color: var(--text-mute); margin-right: 8px; }
 
     .ch1-fieldnotes {
       grid-column: 8 / -1;
@@ -1300,6 +1779,7 @@
     .feature.f-third-l   { grid-column: 1 / span 4; }
     .feature.f-third-r   { grid-column: 5 / span 8; }
     .feature.f-seven-r   { grid-column: 6 / span 7; }
+    .feature.f-seven-l   { grid-column: 1 / span 7; }
 
     /* ----- inline mini-slider: groups related slides into one frame ----- */
     /* Used in Ch1 for the Cluster of Issues spread (slides 5 + 4 of Deck 01). */
@@ -2039,10 +2519,10 @@
           <span class="line"><span>We lived it.</span></span>
         </h2>
         <aside class="ch-aside reveal" data-delay="3">
-          <div class="ch-aside-row"><span class="mono">Vendor tenure observed</span><span class="num">30 yrs</span></div>
-          <div class="ch-aside-row"><span class="mono">Stakeholder roles</span><span class="num">4</span></div>
+          <div class="ch-aside-row"><span class="mono">Vendors at KR Market</span><span class="num">1,200</span></div>
+          <div class="ch-aside-row"><span class="mono">Stakeholder lenses</span><span class="num">7</span></div>
+          <div class="ch-aside-row"><span class="mono">In-depth conversations</span><span class="num">4</span></div>
           <div class="ch-aside-row"><span class="mono">Shelf life of a flower</span><span class="num">2 days</span></div>
-          <div class="ch-aside-row"><span class="mono">First sale</span><span class="num">04:00 AM</span></div>
         </aside>
       </div>
     </div>
@@ -2050,16 +2530,102 @@
     <div class="ch-body">
       <div class="grid12">
 
-        <div class="ch1-stats reveal">
-          <div class="stat"><div class="n">02:00<small style="font-family:var(--mono); font-size:10px; letter-spacing:0.22em; color:var(--text-mute); margin-left:6px;">AM</small></div><div class="l mono">Vendor leaves home</div></div>
-          <div class="stat"><div class="n">04:00<small style="font-family:var(--mono); font-size:10px; letter-spacing:0.22em; color:var(--text-mute); margin-left:6px;">AM</small></div><div class="l mono">Real business begins</div></div>
-          <div class="stat"><div class="n">08:00<small style="font-family:var(--mono); font-size:10px; letter-spacing:0.22em; color:var(--text-mute); margin-left:6px;">AM</small></div><div class="l mono">Margins gone</div></div>
-          <div class="stat"><div class="n">₹500–₹3k</div><div class="l mono">Daily takings · festival swing</div></div>
+        <!-- HABITAT — short prose introducing the market itself, paired with an -->
+        <!-- atmospheric overhead photo of garland baskets on the ground. Both -->
+        <!-- columns stretch to the same height; the 3-stat anchor row keeps -->
+        <!-- the left column visually weighted against the portrait photo. -->
+        <div class="ch1-habitat reveal">
+          <div class="hab-text">
+            <div class="hab-text-top">
+              <div class="hab-eyebrow mono">Bangalore&rsquo;s first market</div>
+              <p class="hab-lede"><em>Forty-seven thousand square metres</em> of stone and steel laid down a century ago &mdash; and twelve hundred vendors who still arrive before the sun.</p>
+              <p class="hab-body">KR Market is named after King Krishna Rajendra Wodeyar and sits at the centre of <em>Chick Pete</em>, the historic core of old Bangalore. One of the largest flower markets in Asia &mdash; and a place that has been redesigned exactly once in living memory.</p>
+            </div>
+            <ul class="hab-stats" aria-label="KR Market — at a glance">
+              <li class="hab-stat">
+                <span class="hs-num">47,000<small>sqm</small></span>
+                <span class="hs-label">Total footprint</span>
+              </li>
+              <li class="hab-stat">
+                <span class="hs-num">1,200</span>
+                <span class="hs-label">Vendors at sunrise</span>
+              </li>
+              <li class="hab-stat">
+                <span class="hs-num">1<small>/century</small></span>
+                <span class="hs-label">Redesigns since 1928</span>
+              </li>
+            </ul>
+          </div>
+          <figure class="hab-photo">
+            <div class="ph-frame">
+              <img loading="lazy" src="public/photos/kr-market-sunrise.jpg" alt="Overhead view of garland baskets, marigolds, and rose-and-jasmine garlands on the floor of KR Flower Market at first light" />
+            </div>
+            <figcaption>
+              <span class="fc-loc">KR Market &middot; on the ground</span>
+              <span class="fc-meta">Overhead study</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- METHODS RAIL — surfaces the six in-person research methods so the chapter -->
+        <!-- reads as a structured ethnography, not a wander-through. Pulled from Deck 01 / Slide 2. -->
+        <div class="deck-contents reveal" data-delay="2">
+          <div class="m-rail-head">
+            <span class="m-rail-label mono">How we listened &mdash; six methods, all in-person</span>
+            <span class="m-rail-meta mono">Deck 01 &middot; Contents</span>
+          </div>
+          <ul class="m-rail">
+            <li><span class="m-num mono">01</span><span class="m-name">Stakeholder mapping</span></li>
+            <li><span class="m-num mono">02</span><span class="m-name">Cluster of issues</span></li>
+            <li><span class="m-num mono">03</span><span class="m-name">User-group spectrum</span></li>
+            <li><span class="m-num mono">04</span><span class="m-name">Roleplays</span></li>
+            <li><span class="m-num mono">05</span><span class="m-name">Vendor interviews</span></li>
+            <li><span class="m-num mono">06</span><span class="m-name">Innovation Situation Questionnaire</span></li>
+          </ul>
+        </div>
+
+        <!-- A VENDOR'S DAY — chronological axis. Three time moments on a -->
+        <!-- proportionally-spaced gold rule (2→4 AM is half the distance of -->
+        <!-- 4→8 AM), so the contracting margin window reads in the spacing -->
+        <!-- itself. The day's take splits off as a separate outcome callout. -->
+        <div class="ch1-day reveal">
+          <div class="day-head">
+            <span class="day-eyebrow mono">A vendor&rsquo;s day &mdash; six hours, start to wind-down</span>
+            <span class="day-meta mono">02:00 &rarr; 08:00</span>
+          </div>
+
+          <div class="day-body">
+            <ol class="day-axis" aria-label="Hourly milestones of a flower vendor's morning">
+              <li class="day-mark" data-pos="start">
+                <span class="dm-dot" aria-hidden="true"></span>
+                <span class="dm-time">02:00<small>AM</small></span>
+                <span class="dm-label">Vendor leaves home</span>
+              </li>
+              <li class="day-mark" data-pos="mid">
+                <span class="dm-dot" aria-hidden="true"></span>
+                <span class="dm-time">04:00<small>AM</small></span>
+                <span class="dm-label">Real business begins</span>
+                <span class="dm-note mono">A four-hour window</span>
+              </li>
+              <li class="day-mark" data-pos="end">
+                <span class="dm-dot" aria-hidden="true"></span>
+                <span class="dm-time">08:00<small>AM</small></span>
+                <span class="dm-label">Margins gone</span>
+              </li>
+            </ol>
+
+            <aside class="day-take" aria-label="The day's take">
+              <span class="take-label">The day&rsquo;s take</span>
+              <div class="take-fig"><em>&#x20B9;</em>500&ndash;3,000</div>
+              <span class="take-note">A wide swing &mdash; festival days lift the floor, ordinary days find it.</span>
+            </aside>
+          </div>
         </div>
 
         <div class="ch1-quote reveal" style="grid-column: 1 / span 5;">
+          <span class="vendor-tag">Subbakka &middot; Flower vendor &middot; 30 yrs at KR</span>
           <p class="lede">I sit here in the underground section of KR Market. The market has been my second home for the past three decades.&rdquo;</p>
-          <p class="caption">A <em>narrative reconstruction</em> we wrote after our field visits — composited from observations and short conversations with vendors. By&nbsp;2&nbsp;am they leave home; around 4&nbsp;am the real business begins; by 8&nbsp;am stock is sometimes cleared at a loss. The flower&rsquo;s life is two days.</p>
+          <p class="caption">A <em>narrative reconstruction</em> we wrote after our field visits &mdash; composited from observations and short conversations with vendors. By&nbsp;2&nbsp;am they leave home; around 4&nbsp;am the real business begins; by 8&nbsp;am stock is sometimes cleared at a loss. The flower&rsquo;s life is two days.</p>
           <a href="#" class="ch-deck-link" data-drawer="ch01" data-cursor="hover" style="margin-top:36px;">View ethnography slides · 15 slides <span class="arrow">→</span></a>
         </div>
 
@@ -2068,10 +2634,28 @@
             <img loading="lazy" src="public/decks/01-finding-opportunity/010.jpg" alt="Narrative reconstruction of a flower vendor's day — Subbakka, KR Market" />
           </div>
           <figcaption class="feature-cap">
-            <span class="f-tag">Deck 01 · Slide 10 · Narrative reconstruction</span>
-            <span class="f-text">A vendor&rsquo;s day — written in her voice, by us. A way to make the field data feel like a life, not a list.</span>
+            <span class="f-tag">Deck 01 &middot; Slide 10 &middot; Vendor roleplay &middot; 1 of 2</span>
+            <span class="f-text">A vendor&rsquo;s day &mdash; written in her voice, by us. A way to make the field data feel like a <em>life</em>, not a list.</span>
           </figcaption>
         </figure>
+
+        <!-- VENKATESH — second vendor narrative. Layout mirrors Subbakka: slide left, quote right. -->
+        <!-- Real long-form interview pulled from Deck 01 / Slide 11 (Roleplay of a Garland Maker). -->
+        <figure class="feature f-seven-l reveal" data-delay="1" data-feature data-deck="01-finding-opportunity" data-slide="11" style="margin-top: clamp(56px, 8vw, 96px);">
+          <div class="feature-frame">
+            <img loading="lazy" src="public/decks/01-finding-opportunity/011.jpg" alt="Roleplay of a Garland Maker — Venkatesh, age 43, B.Com, KR Market" />
+          </div>
+          <figcaption class="feature-cap">
+            <span class="f-tag">Deck 01 &middot; Slide 11 &middot; Vendor roleplay &middot; 2 of 2</span>
+            <span class="f-text">A different vendor, a different craft &mdash; but the same five-am market, the same two-day flower.</span>
+          </figcaption>
+        </figure>
+
+        <div class="ch1-quote is-right reveal" style="grid-column: 8 / -1; margin-top: clamp(56px, 8vw, 96px);">
+          <span class="vendor-tag">Venkatesh &middot; Garland maker &middot; age 43 &middot; B.Com</span>
+          <p class="lede">I prefer sitting in a natural posture for stringing garlands &mdash; easier on my body than using a chair and desk.&rdquo;</p>
+          <p class="caption">Venkatesh took over his father&rsquo;s garland business after his B.Com. He starts at <em>3&nbsp;am</em> and leaves the market around <em>10&nbsp;pm</em>. The tools haven&rsquo;t changed in two generations &mdash; just a needle and thread. Neither have the aches: <em>joints, fingers, back</em>.</p>
+        </div>
 
         <!-- Cluster of Issues — slides 5 + 4 form one seven-stakeholder map. -->
         <!-- One frame, arrow nav. Caption + data-slide swap in sync so clicking the -->
@@ -2136,6 +2720,23 @@
       <div class="reveal" style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:48px;">
         <p class="lede" style="max-width: 720px;">The same wound surfaced from <em>seven stakeholder views</em> — the market wastes flowers because no system protects them between the farm and the stall.</p>
         <a href="#" class="ch-deck-link" data-drawer="ch02" data-cursor="hover">View opportunity slides · 36 slides <span class="arrow">→</span></a>
+      </div>
+
+      <!-- DECK CONTENTS RAIL — previews the LATER sections of Deck 01 (ISQ, Market Study, Product Study) -->
+      <!-- that drive Ch2's argument. Ch1's rail covers the early methods (slides 1–15); this is the rest. -->
+      <div class="deck-contents reveal" data-delay="2">
+        <div class="m-rail-head">
+          <span class="m-rail-label mono">What the market surfaced &mdash; sized, segmented, benchmarked</span>
+          <span class="m-rail-meta mono">Deck 01 &middot; Contents (cont.)</span>
+        </div>
+        <ul class="m-rail">
+          <li><span class="m-num mono">01</span><span class="m-name">System environment</span></li>
+          <li><span class="m-num mono">02</span><span class="m-name">Allowable changes</span></li>
+          <li><span class="m-num mono">03</span><span class="m-name">Market sizing</span></li>
+          <li><span class="m-num mono">04</span><span class="m-name">Industry segmentation</span></li>
+          <li><span class="m-num mono">05</span><span class="m-name">Leading players</span></li>
+          <li><span class="m-num mono">06</span><span class="m-name">Product benchmarks</span></li>
+        </ul>
       </div>
 
       <!-- A day in the life of a KR vendor — Deck 04 slides 4 + 5 form one pair: -->
@@ -2205,6 +2806,23 @@
 
       <div class="ch-body">
       <div class="grid12">
+        <!-- DECK CONTENTS RAIL — Ch3 pulls from Deck 02 (entire) + Deck 03 slides 1–9 (intro/SNPs). -->
+        <!-- These six sections are the path from "what customers said" to "what we'll engineer for." -->
+        <div class="deck-contents reveal" data-delay="2">
+          <div class="m-rail-head">
+            <span class="m-rail-label mono">How the brief was sharpened &mdash; voice into weighted attributes</span>
+            <span class="m-rail-meta mono">Decks 02 + 03 &middot; Contents</span>
+          </div>
+          <ul class="m-rail">
+            <li><span class="m-num mono">01</span><span class="m-name">Customer questionnaire</span></li>
+            <li><span class="m-num mono">02</span><span class="m-name">Demand &amp; wishes</span></li>
+            <li><span class="m-num mono">03</span><span class="m-name">Attributes matrix</span></li>
+            <li><span class="m-num mono">04</span><span class="m-name">Objective tree</span></li>
+            <li><span class="m-num mono">05</span><span class="m-name">Technical metrics</span></li>
+            <li><span class="m-num mono">06</span><span class="m-name">Product benchmarks</span></li>
+          </ul>
+        </div>
+
         <div class="ch3-problem reveal">
           <div class="meta mono"><span class="dash"></span> Brief · A team synthesis of the requirement work</div>
 
@@ -2308,6 +2926,24 @@
           <a href="#" class="ch-deck-link" data-drawer="ch04" data-cursor="hover">View QFD + TRIZ method + FMEA · 79 slides <span class="arrow">→</span></a>
         </div>
 
+        <!-- DECK CONTENTS RAIL — Ch4 pulls from three decks: Deck 03 (QFD matrix, slides 10–47), -->
+        <!-- Deck 05 (FMEA, full deck), and Deck 06 slides 1–28 (TRIZ methodology). Each cell -->
+        <!-- corresponds to a real section of one of those source decks. -->
+        <div class="deck-contents reveal" data-delay="2">
+          <div class="m-rail-head">
+            <span class="m-rail-label mono">Six structured methods &mdash; each surfaced a layer of the same answer</span>
+            <span class="m-rail-meta mono">Decks 03 + 05 + 06 &middot; Contents</span>
+          </div>
+          <ul class="m-rail">
+            <li><span class="m-num mono">01</span><span class="m-name">House of Quality</span></li>
+            <li><span class="m-num mono">02</span><span class="m-name">Parameter weights</span></li>
+            <li><span class="m-num mono">03</span><span class="m-name">FMEA analysis</span></li>
+            <li><span class="m-num mono">04</span><span class="m-name">TRIZ ISQ</span></li>
+            <li><span class="m-num mono">05</span><span class="m-name">Ideal solution</span></li>
+            <li><span class="m-num mono">06</span><span class="m-name">Function structure</span></li>
+          </ul>
+        </div>
+
         <div class="methods reveal">
           <div class="method">
             <div class="m-name">QFD <small>House of Quality</small></div>
@@ -2409,6 +3045,22 @@
       <div class="reveal" style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:48px;">
         <p class="lede" style="max-width: 720px;">QFD turned the voice of customers into <em>numbers</em>. Before turning those numbers into <em>ideas</em>, the team mapped the day the product would have to live inside &mdash; then brainstormed against it.</p>
         <a href="#" class="ch-deck-link" data-drawer="ch05" data-cursor="hover">View ideation deck · 47 slides <span class="arrow">→</span></a>
+      </div>
+
+      <!-- DECK CONTENTS RAIL — Ch5 maps to the full Deck 04 (Ideation). Sections follow the deck's -->
+      <!-- own TOC: Function Structure → Brainstorming → Cluster & Eliminate → Ideas. -->
+      <div class="deck-contents reveal" data-delay="2">
+        <div class="m-rail-head">
+          <span class="m-rail-label mono">How four families of ideas became three concepts</span>
+          <span class="m-rail-meta mono">Deck 04 &middot; Contents</span>
+        </div>
+        <ul class="m-rail">
+          <li><span class="m-num mono">01</span><span class="m-name">Function structure</span></li>
+          <li><span class="m-num mono">02</span><span class="m-name">Brainstorm</span></li>
+          <li><span class="m-num mono">03</span><span class="m-name">Team vote</span></li>
+          <li><span class="m-num mono">04</span><span class="m-name">Cluster &amp; eliminate</span></li>
+          <li><span class="m-num mono">05</span><span class="m-name">Three concepts</span></li>
+        </ul>
       </div>
 
       <!-- Context FIRST — the constraints every brainstormed idea had to clear -->
@@ -2548,6 +3200,23 @@
               <div class="row"><span>Mobility</span><span>Big-wheel trolley</span></div>
             </aside>
           </div>
+        </div>
+
+        <!-- DECK CONTENTS RAIL — Ch6 pulls from Deck 06 slides 29–41 (the seven decision methods + final). -->
+        <!-- The earlier TRIZ methodology (slides 1–28) is previewed in Ch4's rail. -->
+        <div class="deck-contents reveal" data-delay="2">
+          <div class="m-rail-head">
+            <span class="m-rail-label mono">Seven ways to decide &mdash; Cool Stack wins six of them</span>
+            <span class="m-rail-meta mono">Deck 06 &middot; Contents (29&ndash;41)</span>
+          </div>
+          <ul class="m-rail">
+            <li><span class="m-num mono">01</span><span class="m-name">Selection criteria</span></li>
+            <li><span class="m-num mono">02</span><span class="m-name">Ordinal method</span></li>
+            <li><span class="m-num mono">03</span><span class="m-name">Copeland rule</span></li>
+            <li><span class="m-num mono">04</span><span class="m-name">Datum method</span></li>
+            <li><span class="m-num mono">05</span><span class="m-name">Weighted objective</span></li>
+            <li><span class="m-num mono">06</span><span class="m-name">Final decision</span></li>
+          </ul>
         </div>
 
         <!-- Cool Stack — the chosen concept (full width, sketch + text two-column, attributes full-width below) -->
@@ -2986,6 +3655,25 @@
     } else {
       document.querySelectorAll('.reveal, [data-hero], .ch-transition, [data-badges]').forEach((el) => el.classList.add('is-in'));
     }
+
+    // ---------------------- deck-contents rail hover --------------------- //
+    // Each card has a charcoal ::before layer revealed by a radial-gradient
+    // MASK whose centre is the cursor's entry point. We capture the cursor's
+    // position in card-relative percentages on mouseenter and write them to
+    // --hover-mx / --hover-my. The origin is intentionally NOT updated on
+    // mouseleave, so the collapse animation lands back at the same point the
+    // wave grew from — a clean A→B→A motion, not one that chases the cursor
+    // to its exit. The transform-origin of the gold underline is anchored to
+    // the same point so both effects feel rooted in the same gesture.
+    document.querySelectorAll('.deck-contents .m-rail li').forEach((card) => {
+      card.addEventListener('mouseenter', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        card.style.setProperty('--hover-mx', x.toFixed(2) + '%');
+        card.style.setProperty('--hover-my', y.toFixed(2) + '%');
+      }, { passive: true });
+    });
 
     // -------------------------- custom cursor -------------------------- //
     const cursorDot   = document.querySelector('.cursor-dot');
