@@ -1,0 +1,15 @@
+# Source / reference material — not served by the live site
+Habitat Research/
+scripts/
+
+# Raw source images (compressed *.jpg variants are what the site references)
+hero.png
+ChatGPT Image*.png
+
+# Repo notes
+PUSH.md
+README.md
+
+# OS + editor cruft
+.DS_Store
+**/.DS_Store
